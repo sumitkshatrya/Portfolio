@@ -34,10 +34,10 @@ export const engineeringPillars = [
     number: "04",
     title: "Production Reliability & AI Integration",
     description:
-      "Treating LLM endpoints as structured, typed microservices with prompt guardrails, fallback states, graceful error boundaries, and CI/CD deployment pipelines on Vercel and Render.",
+      "Treating LLM endpoints and autonomous agents as structured, typed microservices with human approval gates, async queues, prompt guardrails, and CI/CD pipelines.",
     evidence:
-      "Integrated OpenAI API with progressive streaming, timeout handling, and structured response parsing in AI Interview Agent and MediCore triage.",
-    tags: ["OpenAI API", "Prompt Engineering", "CI/CD", "Error Boundaries"],
+      "Built Hirvanta AI (BullMQ/Redis queues + Playwright CAPTCHA safeguards), TRINEX (WebSockets, Git checkpoints, ~23% JS bundle optimization), and MediCore AI triage with Gemini & OpenAI APIs.",
+    tags: ["Gemini & OpenAI", "AI Agents", "BullMQ + Redis", "Playwright Safeguards"],
   },
 ];
 

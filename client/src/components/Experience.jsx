@@ -112,7 +112,8 @@ const Experience = () => {
                       <div className="mt-4 pt-2">
                         <a
                           href={exp.certificate}
-                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-xs font-mono font-medium text-accent-violetLight hover:text-white transition-colors"
                         >
                           <FiDownload className="h-3.5 w-3.5" />
@@ -191,7 +192,8 @@ const Experience = () => {
                     <Wrapper
                       key={cert.id}
                       href={cert.file || undefined}
-                      download={cert.file ? true : undefined}
+                      target={cert.file ? "_blank" : undefined}
+                      rel={cert.file ? "noopener noreferrer" : undefined}
                       className={`editorial-card !p-4 flex items-center justify-between group ${
                         cert.file ? "cursor-pointer hover:border-accent-violet/40" : ""
                       }`}

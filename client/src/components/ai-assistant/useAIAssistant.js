@@ -7,7 +7,7 @@ const INITIAL_MESSAGE = {
   id: "welcome-msg",
   role: "assistant",
   content:
-    "Hello! I am **Sumit's AI Assistant**. I can help you explore his verified skills, production projects (like **MediCore AI** and **AI Interview Agent**), professional experience, education, resume, and contact details.\n\nHow can I help you today?",
+    "Hello! I am **Sumit's AI Assistant**. I can help you explore his verified skills, production projects (like **Hirvanta AI**, **TRINEX**, and **MediCore AI**), professional experience, education, resume, and contact details.\n\nHow can I help you today?",
   timestamp: new Date().toISOString(),
 };
 

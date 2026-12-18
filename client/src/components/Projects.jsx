@@ -1,17 +1,31 @@
 import { motion as Motion } from "framer-motion";
-import { useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import {
   FiArrowUpRight,
   FiCheckCircle,
+  FiClock,
   FiExternalLink,
   FiGithub,
+  FiInfo,
   FiLock,
   FiShield,
 } from "react-icons/fi";
 import { projectsData } from "../data/projectsData";
 
+const ProjectModal = lazy(() => import("./ProjectModal"));
+
 const Projects = () => {
   const [filter, setFilter] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const prewarmedUrls = useRef(new Set());
+
+  const prewarmUrl = (url) => {
+    if (!url || !url.includes("onrender.com") || prewarmedUrls.current.has(url)) {
+      return;
+    }
+    prewarmedUrls.current.add(url);
+    fetch(url, { mode: "no-cors" }).catch(() => {});
+  };
 
   const filteredProjects = projectsData.filter((project) => {
     if (filter === "featured") return project.featured;
@@ -185,6 +199,12 @@ const Projects = () => {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onMouseEnter={() => prewarmUrl(project.liveUrl)}
+                            title={
+                              project.liveUrl.includes("onrender.com")
+                                ? "Hosted on Render free tier — may take ~30s on initial wake"
+                                : "Open live deployment"
+                            }
                             className="btn-primary"
                           >
                             <span>Live Deployment</span>
@@ -216,7 +236,23 @@ const Projects = () => {
                             <span>Repository</span>
                           </a>
                         )}
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="btn-ghost font-mono text-xs border border-dark-border"
+                        >
+                          <FiInfo className="h-3.5 w-3.5 text-accent-blue" />
+                          <span>Case Study</span>
+                        </button>
                       </div>
+
+                      {project.liveUrl?.includes("onrender.com") && (
+                        <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-amber-300/80">
+                          <FiClock className="h-3 w-3 flex-none" />
+                          <span>Render free tier: first wake may take ~30s</span>
+                        </p>
+                      )}
                     </div>
 
                     {/* Realistic CSS Application Visual Preview */}
@@ -273,12 +309,83 @@ const Projects = () => {
                           </div>
 
                           {/* Specific UI Mockup Content Based on Project */}
+                          {project.id === "hirvanta-ai" && (
+                            <div className="my-4 space-y-3">
+                              <div className="rounded-lg border border-dark-border bg-dark-card p-3">
+                                <div className="flex items-center justify-between text-xs font-mono text-editorial-muted flex-wrap gap-1">
+                                  <span>Autonomous Match Engine</span>
+                                  <span className="text-emerald-400">BullMQ + Redis Active</span>
+                                </div>
+                                <div className="mt-2 flex items-center justify-between bg-dark-base p-2.5 rounded border border-dark-border/60 text-xs flex-wrap gap-1">
+                                  <span className="text-editorial-primary font-medium">
+                                    Full Stack AI Engineer · Match Score
+                                  </span>
+                                  <span className="font-mono text-accent-violetLight font-bold">
+                                    93% Fit
+                                  </span>
+                                </div>
+                                <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono flex-wrap gap-1">
+                                  <span className="text-accent-blue">Tailored PDF &amp; DOCX Ready</span>
+                                  <span className="text-amber-400">CAPTCHA Safe Handoff</span>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center font-mono text-[10px] sm:text-[11px]">
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Job Discovery</span>
+                                  <span className="text-emerald-400 font-bold">Gemini AI</span>
+                                </div>
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Automation</span>
+                                  <span className="text-accent-blue font-bold">Playwright</span>
+                                </div>
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Approval Gate</span>
+                                  <span className="text-accent-violetLight font-bold">Verified</span>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          {project.id === "trinex" && (
+                            <div className="my-4 space-y-3">
+                              <div className="rounded-lg border border-dark-border bg-dark-card p-3">
+                                <div className="flex items-center justify-between text-xs font-mono text-editorial-muted flex-wrap gap-1">
+                                  <span>Voice Command Stream</span>
+                                  <span className="text-emerald-400">WebSockets Connected</span>
+                                </div>
+                                <p className="mt-2 text-xs text-editorial-primary bg-dark-base p-2.5 rounded border border-dark-border/60">
+                                  &quot;Repo analyze karo, Git checkpoint banao aur test suite verify karo...&quot;
+                                </p>
+                                <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono flex-wrap gap-1">
+                                  <span className="text-accent-violetLight">EN / HI / Hinglish</span>
+                                  <span className="text-emerald-400">Bundle -23% Optimized</span>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center font-mono text-[10px] sm:text-[11px]">
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Runtime</span>
+                                  <span className="text-accent-blue font-bold">Electron + Docker</span>
+                                </div>
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Safeguards</span>
+                                  <span className="text-amber-400 font-bold">Secret Redact</span>
+                                </div>
+                                <div className="rounded border border-dark-border bg-dark-surface p-2">
+                                  <span className="text-editorial-subtle block">Recovery</span>
+                                  <span className="text-emerald-400 font-bold">Git Checkpoint</span>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
                           {project.id === "medicore-ai" && (
                             <div className="my-4 space-y-3">
                               <div className="rounded-lg border border-dark-border bg-dark-card p-3">
                                 <div className="flex items-center justify-between text-xs font-mono text-editorial-muted flex-wrap gap-1">
                                   <span>Patient Symptom Assessment</span>
-                                  <span className="text-emerald-400">OpenAI Triage Active</span>
+                                  <span className="text-emerald-400">Gemini AI Triage Active</span>
                                 </div>
                                 <p className="mt-2 text-xs text-editorial-primary bg-dark-base p-2.5 rounded border border-dark-border/60">
                                   &quot;Experiencing persistent migraines and visual aura for 48 hours...&quot;
@@ -485,6 +592,12 @@ const Projects = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onMouseEnter={() => prewarmUrl(project.liveUrl)}
+                          title={
+                            project.liveUrl.includes("onrender.com")
+                              ? "Hosted on Render free tier — may take ~30s on initial wake"
+                              : "Open live demo"
+                          }
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-editorial-primary hover:text-accent-violetLight transition-colors"
                         >
                           <span>Live Demo</span>
@@ -514,10 +627,20 @@ const Projects = () => {
                           <span>Code</span>
                         </a>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-1 text-xs font-mono text-accent-blue hover:text-white transition-colors"
+                      >
+                        <FiInfo className="h-3.5 w-3.5" />
+                        <span>Details</span>
+                      </button>
                     </div>
 
                     <span className="font-mono text-[11px] text-editorial-subtle">
-                      {project.metrics[0]}
+                      {project.liveUrl?.includes("onrender.com")
+                        ? `${project.metrics[0]} · ~30s Render wake`
+                        : project.metrics[0]}
                     </span>
                   </div>
                 </Motion.article>
@@ -526,6 +649,15 @@ const Projects = () => {
           </div>
         )}
       </div>
+
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

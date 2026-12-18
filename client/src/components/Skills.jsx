@@ -12,11 +12,11 @@ import { skillsData } from "../data/skillsData";
 
 const categoryIcons = {
   "Frontend Engineering": FiGlobe,
-  "Backend Engineering": FiServer,
-  "Databases & Storage": FiDatabase,
-  "AI & GenAI Integrations": FiCpu,
-  "Cloud, Deployment & DevOps": FiLayers,
-  "APIs, Tools & Productivity": FiTool,
+  "Backend & Security": FiServer,
+  "Databases, Caching & Queues": FiDatabase,
+  "AI, Agents & GenAI": FiCpu,
+  "Automation, Desktop & DevOps": FiLayers,
+  "APIs, Tools & AI Productivity": FiTool,
 };
 
 const Skills = () => {

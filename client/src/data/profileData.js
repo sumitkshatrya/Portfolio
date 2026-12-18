@@ -27,14 +27,14 @@ export const profileData = {
   },
   stats: [
     { value: "1+ Year", label: "Practical Experience" },
-    { value: "7+", label: "Production Apps Built" },
+    { value: "9+", label: "Production Apps Built" },
     { value: "MCA", label: "Computer Applications" },
     { value: "100%", label: "Responsive Delivery" },
   ],
   philosophy:
     "Good software is more than working code. It is a thoughtful balance of usability, reliability, performance, and maintainability.",
   aboutNarrative: [
-    "I am an AI-Powered MERN Stack Developer with hands-on experience building production-grade web applications and AI-integrated platforms. Proficient in React.js, Node.js, Express.js, MongoDB, and OpenAI API integrations, with deep focus on clean component architectures, secure role-based authentication, and measurable performance optimizations.",
+    "I am an AI-Powered MERN Stack Developer with 1+ year of hands-on experience building scalable full-stack web applications and AI-integrated platforms. Proficient in React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, and OpenAI / Gemini APIs, with practical expertise in RAG systems, LangChain, AI Agents, and role-based authentication.",
     "With an academic foundation spanning a B.Sc. in Mathematics and a Master of Computer Applications (MCA) from IIMT College of Engineering (affiliated with AKTU), I approach engineering challenges methodically—analyzing algorithmic efficiency, data normalization, and system scalability.",
     "Whether designing intuitive user experiences, orchestrating complex state across single-page applications, or architecting backend RESTful endpoints with JWT security, I focus on shipping software that remains maintainable and reliable beyond the demo.",
   ],

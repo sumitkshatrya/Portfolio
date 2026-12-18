@@ -72,7 +72,7 @@ export const workExperiences = [
       "CI/CD",
       "Git & GitHub",
     ],
-    certificate: "/Sumit Pearl Thoughts internship.pdf",
+    certificate: "/pearlthoughts-internship.pdf",
     certificateLabel: "View Verified Internship Certificate",
   },
 ];
@@ -107,7 +107,7 @@ export const certificationsData = [
     name: "JavaScript for Beginners",
     issuer: "Udemy",
     date: "Certified",
-    file: "/java script for beginner certificate.pdf",
+    file: "/javascript-beginner-certificate.pdf",
     hasDownload: true,
   },
   {
@@ -123,7 +123,7 @@ export const certificationsData = [
     name: "Smart Cities Research Paper",
     issuer: "International Journal of Creative Research Thoughts (IJCRT)",
     date: "Published / Certified",
-    file: "/IJCRT_Certificate_IJCRT_286965.pdf",
+    file: "/ijcrt-research-certificate.pdf",
     hasDownload: true,
   },
 ];

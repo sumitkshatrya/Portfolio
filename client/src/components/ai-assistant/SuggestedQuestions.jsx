@@ -31,7 +31,7 @@ export default function SuggestedQuestions({ onSelectQuestion, disabled }) {
         <div className="flex flex-wrap gap-1.5">
           <a
             href="/resume.pdf"
-            download
+            download="Sumit_Kumar_Resume.pdf"
             className="inline-flex items-center gap-1.5 rounded-full border border-dark-border bg-dark-card/90 px-3 py-1 text-[11px] font-mono text-zinc-300 hover:text-white hover:border-accent-violet/60 hover:bg-dark-cardHover transition-all focus:outline-none focus:ring-1 focus:ring-accent-violet"
           >
             <LuFileText className="h-3 w-3 text-accent-violetLight" />

@@ -1,5 +1,88 @@
 export const projectsData = [
   {
+    id: "hirvanta-ai",
+    title: "Hirvanta AI — Autonomous AI Job Hunter",
+    shortName: "Hirvanta AI",
+    year: "2026",
+    category: "Autonomous AI & SaaS",
+    featured: true,
+    tagline:
+      "AI-powered job search and application automation platform that discovers opportunities, computes explainable candidate-job compatibility scores, and streamlines recruitment workflows.",
+    problem:
+      "Job seekers spend countless hours manually searching across fragmented job boards, tailoring resumes for ATS compatibility, and filling repetitive application forms without clear visibility into job fit.",
+    solution:
+      "Built an autonomous career automation platform with an explainable weighted matching engine, truthful PDF/DOCX resume & cover letter generation, and Playwright browser automation guarded by CAPTCHA detection and manual approval checkpoints.",
+    architecture:
+      "TypeScript monorepo combining a React/Tailwind UI, Express/Node.js API, and MongoDB persistence with BullMQ + Redis asynchronous job queues, Gemini AI tailoring pipelines, and isolated Playwright worker adapters.",
+    contributions: [
+      "Engineered a weighted job-matching system (skills, experience, title, location, seniority, keywords) producing explainable compatibility scores.",
+      "Integrated structured resume parsing alongside AI-generated tailored resumes and cover letters exported in PDF and DOCX formats.",
+      "Implemented asynchronous background job processing with BullMQ and Redis, MongoDB persistence, and Playwright browser automation with CAPTCHA detection and manual approval safeguards.",
+    ],
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "Playwright",
+      "Gemini AI",
+    ],
+    metrics: [
+      "Weighted AI Scoring",
+      "BullMQ + Redis Queues",
+      "PDF & DOCX Export",
+      "Playwright Safeguards",
+    ],
+    liveUrl: "https://autoapply-ai-p5e3.onrender.com/",
+    githubUrl: "https://github.com/sumitkshatrya/Hirvanta-AI",
+    accentGradient: "from-violet-500/20 via-indigo-500/10 to-transparent",
+    badge: "Flagship AI Application",
+  },
+  {
+    id: "trinex",
+    title: "TRINEX — Voice-First AI Engineering Agent",
+    shortName: "TRINEX",
+    year: "2026",
+    category: "Voice AI & Agentic Systems",
+    featured: true,
+    tagline:
+      "Multilingual, voice-first AI engineering agent (English, Hindi, Hinglish) with modular workflows for project discovery, task planning, code analysis, research, and controlled execution.",
+    problem:
+      "Developers working across multilingual environments lack safe, voice-driven engineering agents that enforce strict human-in-the-loop verification before modifying repositories or running commands.",
+    solution:
+      "Designed a voice-first agentic engineering environment supporting English, Hindi, and Hinglish commands, backed by real-time WebSocket streaming, Git checkpoints, and build/test verification gates.",
+    architecture:
+      "React + TypeScript frontend (also packaged for Electron desktop and Docker containers) communicating over low-latency WebSockets with a Node.js/Express execution engine featuring secret redaction and emergency-stop controls.",
+    contributions: [
+      "Designed a multilingual, voice-first AI engineering agent (English, Hindi, Hinglish) with modular workflows for project discovery, task planning, code analysis, and controlled execution.",
+      "Implemented real-time bidirectional communication via WebSockets, human approval gates, Git checkpoints, and build/test verification to improve execution reliability.",
+      "Added runtime safeguards including secret redaction and emergency-stop controls; optimized frontend loading, reducing the initial JavaScript bundle by ~23%.",
+    ],
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "WebSockets",
+      "Electron",
+      "Git",
+      "Docker",
+    ],
+    metrics: [
+      "English / Hindi / Hinglish",
+      "~23% Smaller JS Bundle",
+      "Git Checkpoints",
+      "Human Approval Gates",
+    ],
+    liveUrl: "https://trinex-voiceagent.netlify.app/",
+    githubUrl: "https://github.com/sumitkshatrya/TRINEX",
+    accentGradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
+    badge: "Flagship AI Agent",
+  },
+  {
     id: "medicore-ai",
     title: "AI-Powered Hospital & Doctor Management System",
     shortName: "MediCore AI",
@@ -11,9 +94,9 @@ export const projectsData = [
     problem:
       "Hospital triage and patient scheduling frequently suffer from manual paperwork, delayed doctor assignment, and cumbersome medical report interpretation, straining clinical staff and delaying care.",
     solution:
-      "Engineered a full-stack clinical platform leveraging OpenAI API for natural language symptom evaluation and doctor recommendation, paired with automated medical report summarization and an intelligent patient triage chatbot.",
+      "Engineered a full-stack clinical platform leveraging Gemini AI APIs for natural language symptom evaluation and doctor recommendation, paired with automated medical report summarization and an intelligent patient triage chatbot.",
     architecture:
-      "Designed role-based access control (RBAC) separating Patient, Doctor, and Hospital Administrator portals with JWT security. MongoDB aggregations manage appointments and doctor availability schedules in real time.",
+      "Designed role-based access control (RBAC) separating Patient, Doctor, and Hospital Administrator portals with JWT security and Socket.IO real-time updates. MongoDB aggregations manage appointments and doctor availability schedules.",
     contributions: [
       "Engineered automated symptom analysis engine recommending suitable medical specialists based on natural language queries.",
       "Implemented JWT authentication and fine-grained Role-Based Access Control (RBAC) across patient, doctor, and administrator dashboards.",
@@ -22,13 +105,14 @@ export const projectsData = [
     ],
     technologies: [
       "React.js",
+      "TypeScript",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "OpenAI API",
+      "Socket.IO",
       "JWT",
+      "Gemini AI",
       "Tailwind CSS",
-      "REST APIs",
     ],
     metrics: [
       "Role-Based Access (RBAC)",
@@ -47,7 +131,7 @@ export const projectsData = [
     shortName: "AI Interview Agent",
     year: "2026",
     category: "MERN Stack + GenAI",
-    featured: true,
+    featured: false,
     tagline:
       "Intelligent interview simulator generating contextual technical questions by role, evaluating speech/text responses, and delivering actionable performance analytics.",
     problem:
@@ -89,7 +173,7 @@ export const projectsData = [
     shortName: "Zentra Commerce",
     year: "2025",
     category: "Full Stack Commerce",
-    featured: true,
+    featured: false,
     tagline:
       "Modern full-stack e-commerce web application with AI product recommendations, dual payment gateways (Stripe & Razorpay), and complete order lifecycle management.",
     problem:

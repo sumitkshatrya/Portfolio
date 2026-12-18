@@ -32,7 +32,7 @@ export const portfolioKnowledge = {
     },
     stats: [
       { metric: "Practical Experience", value: "1+ Year" },
-      { metric: "Production Apps Built", value: "7+" },
+      { metric: "Production Apps Built", value: "9+" },
       { metric: "Degree", value: "Master of Computer Applications (MCA)" },
       { metric: "Delivery", value: "100% Responsive & Cross-Browser" },
     ],
@@ -47,9 +47,13 @@ export const portfolioKnowledge = {
   },
 
   skills: {
+    programmingLanguages: ["JavaScript (ES6+)", "TypeScript", "Python (Basic)"],
     frontend: [
       "React.js (Primary)",
+      "Next.js",
+      "TypeScript",
       "JavaScript (ES6+)",
+      "Redux",
       "HTML5 & CSS3",
       "Tailwind CSS",
       "DaisyUI",
@@ -62,38 +66,58 @@ export const portfolioKnowledge = {
       "Node.js (Primary)",
       "Express.js (Primary)",
       "RESTful API Design & Architecture",
-      "Socket.io (Real-time WebSockets)",
+      "WebSockets",
+      "Socket.IO (Real-time WebSockets)",
       "JWT (JSON Web Tokens) Authentication",
       "Role-Based Access Control (RBAC)",
+      "Firebase Authentication",
+      "API Security",
+      "Zod Validation",
       "Middleware Architecture & Request Sanitization",
     ],
-    databases: [
+    databasesAndCaching: [
       "MongoDB (Document Store, Aggregation Pipelines, Indexing)",
+      "Mongoose",
+      "Redis (Caching & Queues)",
+      "BullMQ (Asynchronous Job Processing)",
       "MySQL (Relational Schema Design)",
       "Firebase (Cloud DB)",
       "Data Normalization & Query Optimization",
     ],
     aiAndGenAI: [
-      "OpenAI API & Gemini API integration",
+      "OpenAI APIs & Gemini API integration",
       "LangChain",
       "RAG (Retrieval-Augmented Generation) Systems",
+      "AI Agents & Multi-Agent Architecture",
+      "LLM Integration",
       "Prompt Engineering & Guardrails",
+      "Speech Recognition & Speech Synthesis",
       "Symptom Analysis & Clinical Triage AI",
       "AI-driven Product Recommendations",
+    ],
+    automationAndDesktop: [
+      "Playwright & Browser Automation",
+      "BullMQ & Asynchronous Job Processing",
+      "Electron",
+      "PDFKit",
     ],
     devopsAndDeployment: [
       "Vercel (Frontend Deployment)",
       "Render (Full-stack & Backend Hosting)",
       "Netlify",
       "Docker (Containers)",
-      "AWS (Foundations)",
+      "AWS EC2/S3 (Basic)",
       "CI/CD Pipelines",
     ],
-    toolingAndAPIs: [
+    toolingAndAIProductivity: [
       "Stripe API & Razorpay API (Payment Gateways)",
       "Git & GitHub (Version Control)",
       "Postman & ThunderClient (API Testing)",
-      "VS Code & Cursor",
+      "Claude & Claude Code",
+      "Antigravity",
+      "Cursor & GitHub Copilot",
+      "ChatGPT & Google Gemini",
+      "VS Code",
     ],
   },
 
@@ -125,7 +149,7 @@ export const portfolioKnowledge = {
       name: "JavaScript for Beginners",
       issuer: "Udemy",
       status: "Certified",
-      file: "/java script for beginner certificate.pdf",
+      file: "/javascript-beginner-certificate.pdf",
     },
     {
       name: "Java Programming",
@@ -136,7 +160,7 @@ export const portfolioKnowledge = {
       name: "Smart Cities Research Paper",
       issuer: "International Journal of Creative Research Thoughts (IJCRT)",
       status: "Published & Certified",
-      file: "/IJCRT_Certificate_IJCRT_286965.pdf",
+      file: "/ijcrt-research-certificate.pdf",
     },
   ],
 
@@ -212,11 +236,92 @@ export const portfolioKnowledge = {
         "CI/CD",
         "Git & GitHub",
       ],
-      certificate: "/Sumit Pearl Thoughts internship.pdf",
+      certificate: "/pearlthoughts-internship.pdf",
     },
   ],
 
   projects: [
+    {
+      id: "hirvanta-ai",
+      title: "Hirvanta AI — Autonomous AI Job Hunter",
+      shortName: "Hirvanta AI",
+      year: "2026",
+      category: "Autonomous AI & SaaS",
+      featured: true,
+      badge: "Flagship AI Application",
+      tagline:
+        "AI-powered job search and application automation platform that discovers opportunities, computes explainable candidate-job compatibility scores, and streamlines recruitment workflows.",
+      problem:
+        "Job seekers spend countless hours manually searching across fragmented job boards, tailoring resumes for ATS compatibility, and filling repetitive application forms without clear visibility into job fit.",
+      solution:
+        "Built an autonomous career automation platform with an explainable weighted matching engine, truthful PDF/DOCX resume & cover letter generation, and Playwright browser automation guarded by CAPTCHA detection and manual approval checkpoints.",
+      architecture:
+        "TypeScript monorepo combining a React/Tailwind UI, Express/Node.js API, and MongoDB persistence with BullMQ + Redis asynchronous job queues, Gemini AI tailoring pipelines, and isolated Playwright worker adapters.",
+      contributions: [
+        "Engineered a weighted job-matching system (skills, experience, title, location, seniority, keywords) producing explainable compatibility scores.",
+        "Integrated structured resume parsing alongside AI-generated tailored resumes and cover letters exported in PDF and DOCX formats.",
+        "Implemented asynchronous background job processing with BullMQ and Redis, MongoDB persistence, and Playwright browser automation with CAPTCHA detection and manual approval safeguards.",
+      ],
+      technologies: [
+        "React.js",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Redis",
+        "BullMQ",
+        "Playwright",
+        "Gemini AI",
+      ],
+      metrics: [
+        "Weighted AI Scoring",
+        "BullMQ + Redis Queues",
+        "PDF & DOCX Export",
+        "Playwright Safeguards",
+      ],
+      liveUrl: "https://autoapply-ai-p5e3.onrender.com/",
+      githubUrl: "https://github.com/sumitkshatrya/Hirvanta-AI",
+    },
+    {
+      id: "trinex",
+      title: "TRINEX — Voice-First AI Engineering Agent",
+      shortName: "TRINEX",
+      year: "2026",
+      category: "Voice AI & Agentic Systems",
+      featured: true,
+      badge: "Flagship AI Agent",
+      tagline:
+        "Multilingual, voice-first AI engineering agent (English, Hindi, Hinglish) with modular workflows for project discovery, task planning, code analysis, research, and controlled execution.",
+      problem:
+        "Developers working across multilingual environments lack safe, voice-driven engineering agents that enforce strict human-in-the-loop verification before modifying repositories or running commands.",
+      solution:
+        "Designed a voice-first agentic engineering environment supporting English, Hindi, and Hinglish commands, backed by real-time WebSocket streaming, Git checkpoints, and build/test verification gates.",
+      architecture:
+        "React + TypeScript frontend (also packaged for Electron desktop and Docker containers) communicating over low-latency WebSockets with a Node.js/Express execution engine featuring secret redaction and emergency-stop controls.",
+      contributions: [
+        "Designed a multilingual, voice-first AI engineering agent (English, Hindi, Hinglish) with modular workflows for project discovery, task planning, code analysis, and controlled execution.",
+        "Implemented real-time bidirectional communication via WebSockets, human approval gates, Git checkpoints, and build/test verification to ensure execution reliability.",
+        "Added runtime safeguards including secret redaction and emergency-stop controls; optimized frontend loading, reducing the initial JavaScript bundle by ~23%.",
+      ],
+      technologies: [
+        "React.js",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "WebSockets",
+        "Electron",
+        "Git",
+        "Docker",
+      ],
+      metrics: [
+        "English / Hindi / Hinglish",
+        "~23% Smaller JS Bundle",
+        "Git Checkpoints",
+        "Human Approval Gates",
+      ],
+      liveUrl: "https://trinex-voiceagent.netlify.app/",
+      githubUrl: "https://github.com/sumitkshatrya/TRINEX",
+    },
     {
       id: "medicore-ai",
       title: "MediCore AI — AI-Powered Hospital & Doctor Management System",
@@ -230,9 +335,9 @@ export const portfolioKnowledge = {
       problem:
         "Hospital triage and patient scheduling frequently suffer from manual paperwork, delayed doctor assignment, and cumbersome medical report interpretation, straining clinical staff and delaying care.",
       solution:
-        "Engineered a full-stack clinical platform leveraging OpenAI API for natural language symptom evaluation and doctor recommendation, paired with automated medical report summarization and an intelligent patient triage chatbot.",
+        "Engineered a full-stack clinical platform leveraging Gemini AI APIs for natural language symptom evaluation and doctor recommendation, paired with automated medical report summarization and an intelligent patient triage chatbot.",
       architecture:
-        "Designed role-based access control (RBAC) separating Patient, Doctor, and Hospital Administrator portals with JWT security. MongoDB aggregations manage appointments and doctor availability schedules in real time.",
+        "Designed role-based access control (RBAC) separating Patient, Doctor, and Hospital Administrator portals with JWT security and Socket.IO real-time updates. MongoDB aggregations manage appointments and doctor availability schedules.",
       contributions: [
         "Engineered automated symptom analysis engine recommending suitable medical specialists based on natural language queries.",
         "Implemented JWT authentication and fine-grained Role-Based Access Control (RBAC) across patient, doctor, and administrator dashboards.",
@@ -241,13 +346,14 @@ export const portfolioKnowledge = {
       ],
       technologies: [
         "React.js",
+        "TypeScript",
         "Node.js",
         "Express.js",
         "MongoDB",
-        "OpenAI API",
+        "Socket.IO",
         "JWT",
+        "Gemini AI",
         "Tailwind CSS",
-        "REST APIs",
       ],
       metrics: [
         "Role-Based Access (RBAC)",
@@ -527,9 +633,9 @@ export const portfolioKnowledge = {
     ],
     downloads: [
       { name: "Resume", url: "/resume.pdf", description: "Official downloadable PDF resume" },
-      { name: "PearlThoughts Certificate", url: "/Sumit Pearl Thoughts internship.pdf" },
-      { name: "JavaScript Certificate", url: "/java script for beginner certificate.pdf" },
-      { name: "Smart Cities Research Paper", url: "/IJCRT_Certificate_IJCRT_286965.pdf" },
+      { name: "PearlThoughts Certificate", url: "/pearlthoughts-internship.pdf" },
+      { name: "JavaScript Certificate", url: "/javascript-beginner-certificate.pdf" },
+      { name: "Smart Cities Research Paper", url: "/ijcrt-research-certificate.pdf" },
     ],
   },
 };

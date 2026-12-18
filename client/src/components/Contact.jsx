@@ -6,6 +6,7 @@ import {
   FiArrowUpRight,
   FiCheckCircle,
   FiDownload,
+  FiFileText,
   FiGithub,
   FiInstagram,
   FiLinkedin,
@@ -17,13 +18,14 @@ import {
 } from "react-icons/fi";
 import { profileData } from "../data/profileData";
 
-const Contact = () => {
+const Contact = ({ onOpenResume }) => {
   const formRef = useRef(null);
   const [formState, setFormState] = useState({
     user_name: "",
     user_email: "",
     subject: "",
     message: "",
+    company_website: "", // Honeypot field for bot filtering
   });
   const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
   const [errorMessage, setErrorMessage] = useState("");
@@ -50,6 +52,13 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Silently ignore automated bot submissions filling the hidden honeypot
+    if (formState.company_website.trim()) {
+      setStatus("success");
+      setFormState({ user_name: "", user_email: "", subject: "", message: "", company_website: "" });
+      return;
+    }
+
     const validationError = validateForm();
     if (validationError) {
       setStatus("error");
@@ -61,18 +70,16 @@ const Contact = () => {
     setErrorMessage("");
 
     try {
-      // Verified EmailJS configuration from existing codebase
-      await emailjs.sendForm(
-        "service_ef8ytjz",
-        "template_o2i1swg",
-        formRef.current,
-        {
-          publicKey: "X5lAVIVNBeHqQtEva",
-        }
-      );
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_ef8ytjz";
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_o2i1swg";
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "X5lAVIVNBeHqQtEva";
+
+      await emailjs.sendForm(serviceId, templateId, formRef.current, {
+        publicKey,
+      });
 
       setStatus("success");
-      setFormState({ user_name: "", user_email: "", subject: "", message: "" });
+      setFormState({ user_name: "", user_email: "", subject: "", message: "", company_website: "" });
     } catch (err) {
       console.error("EmailJS submission error:", err);
       setStatus("error");
@@ -186,13 +193,21 @@ const Contact = () => {
                   Instagram
                   <FiArrowUpRight className="h-3 w-3 opacity-60" />
                 </a>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="btn-secondary !min-h-10 !px-3.5 !py-1.5 !text-xs font-mono"
+                >
+                  <FiFileText className="h-3.5 w-3.5 text-accent-blue" />
+                  View Resume
+                </button>
                 <a
                   href={profileData.socials.resume}
-                  download
+                  download="Sumit_Kumar_Resume.pdf"
                   className="btn-secondary !min-h-10 !px-3.5 !py-1.5 !text-xs font-mono"
                 >
                   <FiDownload className="h-3.5 w-3.5 text-accent-violetLight" />
-                  Resume PDF
+                  Download PDF
                 </a>
               </div>
             </div>
@@ -244,6 +259,16 @@ const Contact = () => {
               )}
 
               <form ref={formRef} onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <input
+                  type="text"
+                  name="company_website"
+                  value={formState.company_website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="sr-only"
+                />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="user_name" className="form-label">

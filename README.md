@@ -29,6 +29,8 @@ Designed for recruiters, hiring managers, and engineers to explore verified tech
 * **In-Page Navigation**: Markdown links smoothly scroll to corresponding page sections (`#projects`, `#skills`, `#experience`, `#contact`).
 
 ### 3. Flagship Projects Showcase
+* **[Hirvanta AI](https://autoapply-ai-p5e3.onrender.com/)**: Autonomous AI job hunter with weighted compatibility scoring, tailored PDF/DOCX resume generation, BullMQ + Redis queues, and Playwright browser automation safeguards.
+* **[TRINEX](https://trinex-voiceagent.netlify.app/)**: Multilingual voice-first AI engineering agent (English, Hindi, Hinglish) with WebSockets, Electron, Docker, Git checkpoints, and human approval gates.
 * **[MediCore AI](https://ai-powered-hospital-1.onrender.com/)**: Full-stack clinical management platform featuring automated symptom evaluation, doctor triage, medical report summarization, and RBAC workflows.
 * **[AI Interview Agent](https://a-i-interview-client.onrender.com)**: Intelligent mock interview simulator generating contextual questions by role, evaluating speech/text responses, and delivering score analytics.
 * **[Zentra E-Commerce](https://zentra-frontend.vercel.app)**: Modern storefront featuring AI-driven recommendations, dual payment gateways (Stripe & Razorpay), and order lifecycle tracking.
@@ -54,12 +56,15 @@ Portfolio/
 │   │   │   ├── Experience.jsx
 │   │   │   ├── Header.jsx
 │   │   │   ├── HeroSection.jsx
+│   │   │   ├── ProjectModal.jsx
 │   │   │   ├── Projects.jsx
+│   │   │   ├── ResumeModal.jsx
 │   │   │   └── Skills.jsx
 │   │   ├── data/               # Structured data sources for portfolio sections
 │   │   ├── App.jsx             # Main application layout
 │   │   ├── index.css           # Tailwind custom styling & scrollbar design
 │   │   └── main.jsx
+│   ├── tests/                  # Portfolio data & public asset integrity tests
 │   ├── index.html
 │   ├── package.json
 │   ├── tailwind.config.js
@@ -75,6 +80,7 @@ Portfolio/
 │   │   ├── aiService.js        # Google Gemini integration with automatic model fallback
 │   │   └── dbService.js        # Non-blocking MongoDB telemetry logging
 │   ├── server.js               # Express application entry point (exported for Vercel)
+│   ├── tests/                  # API validation, CORS & fallback tests
 │   ├── package.json
 │   ├── vercel.json             # Vercel Serverless Function entry point
 │   └── .env.example            # Environment variables template
@@ -90,9 +96,9 @@ Portfolio/
 
 | Domain | Technologies |
 | :--- | :--- |
-| **Frontend** | React 19, Vite, Tailwind CSS, Framer Motion, GSAP, React Icons (`react-icons/lu`) |
+| **Frontend** | React 19, Vite, Tailwind CSS, Framer Motion, React Icons (`react-icons/fi`, `react-icons/lu`) |
 | **Backend** | Node.js, Express, CORS, Express Rate Limit, Dotenv |
-| **AI / LLM** | Google Gemini API (`gemini-3.5-flash-lite`, `gemini-2.5-flash-lite`, `gemini-3.1-flash-lite`) |
+| **AI / LLM** | Google Gemini API (`gemini-2.5-flash`, `gemini-2.5-flash-lite`) |
 | **Database** | MongoDB Atlas (Optional Chat Analytics & Telemetry) |
 | **Hosting** | Vercel (Client SPA & Serverless Express Backend) |
 | **Tooling** | ESLint 9, PostCSS, Autoprefixer, Git |
@@ -128,11 +134,12 @@ Edit `server/.env` with your credentials:
 ```env
 PORT=5000
 GEMINI_API_KEY=your_google_gemini_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-2.5-flash
+CORS_ORIGIN=
 
 # Optional: MongoDB connection for telemetry
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/
-MONGODB_DB_NAME=portpolio
+MONGODB_DB_NAME=portfolio
 ```
 
 ### 4. Run locally
@@ -224,7 +231,8 @@ Generates a grounded assistant response based on recent message history.
 * **Output Directory**: None
 * **Environment Variables in Vercel Settings**:
   * `GEMINI_API_KEY`: Your Google Gemini API Key
-  * `GEMINI_MODEL`: `gemini-3.5-flash-lite`
+  * `GEMINI_MODEL`: `gemini-2.5-flash`
+  * `CORS_ORIGIN`: Comma-separated allowed origins (optional)
   * `MONGODB_URI`: Your MongoDB Atlas connection URI (optional)
 
 ---

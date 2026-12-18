@@ -34,7 +34,7 @@ export default function AIAssistantButton({ isOpen, onToggle }) {
         onBlur={() => setIsHovered(false)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className={`group relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-2xl shadow-2xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent-violet focus:ring-offset-2 focus:ring-offset-dark-base ${
+        className={`group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl shadow-2xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent-violet focus:ring-offset-2 focus:ring-offset-dark-base ${
           isOpen
             ? "border border-accent-violet/60 bg-dark-card text-accent-violetLight shadow-accent-violet/20"
             : "border border-white/15 bg-gradient-to-br from-dark-card to-dark-surface hover:border-accent-violet/50 text-white shadow-black/40"

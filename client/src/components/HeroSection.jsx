@@ -7,6 +7,7 @@ import {
   FiCpu,
   FiDatabase,
   FiDownload,
+  FiFileText,
   FiGithub,
   FiGlobe,
   FiInstagram,
@@ -16,7 +17,7 @@ import {
 } from "react-icons/fi";
 import { profileData } from "../data/profileData";
 
-const HeroSection = () => {
+const HeroSection = ({ onOpenResume }) => {
   const [activeTab, setActiveTab] = useState("stack");
 
   return (
@@ -100,13 +101,22 @@ const HeroSection = () => {
                 <FiArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </a>
 
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="btn-secondary group font-mono text-xs w-full sm:w-auto"
+              >
+                <FiFileText className="h-4 w-4 text-accent-blue" />
+                View Resume
+              </button>
+
               <a
                 href={profileData.socials.resume}
-                download
+                download="Sumit_Kumar_Resume.pdf"
                 className="btn-secondary group font-mono text-xs w-full sm:w-auto"
               >
                 <FiDownload className="h-4 w-4 text-accent-violetLight transition-transform group-hover:-translate-y-0.5" />
-                Download Resume
+                Download PDF
               </a>
 
               <a href="#contact" className="btn-ghost w-full sm:w-auto justify-center">
@@ -282,26 +292,26 @@ const HeroSection = () => {
                 {activeTab === "ai" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-editorial-subtle">
-                      <span>// AI Orchestration Flow</span>
-                      <span className="text-emerald-400">OpenAI API</span>
+                      <span>// Multi-Agent &amp; AI Orchestration</span>
+                      <span className="text-emerald-400">Gemini + OpenAI</span>
                     </div>
 
                     <div className="space-y-2 text-[11px] text-editorial-muted">
                       <p className="text-editorial-primary">
                         <span className="text-accent-violetLight">const</span> agent ={" "}
-                        <span className="text-accent-blue">new</span> InterviewOrchestrator(&#123;
+                        <span className="text-accent-blue">new</span> AutonomousWorkflow(&#123;
                       </p>
                       <p className="pl-4">
-                        model: <span className="text-emerald-300">&quot;gpt-4o&quot;</span>,
+                        engines: [<span className="text-emerald-300">&quot;LangChain&quot;</span>,{" "}
+                        <span className="text-emerald-300">&quot;RAG&quot;</span>],
                       </p>
                       <p className="pl-4">
-                        systemPrompt: <span className="text-amber-300">&quot;Technical interviewer analyzing code clarity&quot;</span>,
+                        queues: <span className="text-amber-300">&quot;BullMQ + Redis&quot;</span>,
                       </p>
                       <p className="pl-4">
-                        evaluation: [
-                        <span className="text-emerald-300">&quot;syntax&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;confidence&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;communication&quot;</span>
+                        safeguards: [
+                        <span className="text-emerald-300">&quot;approval-gates&quot;</span>,{" "}
+                        <span className="text-emerald-300">&quot;git-checkpoints&quot;</span>
                         ],
                       </p>
                       <p className="text-editorial-primary">&#125;);</p>
@@ -310,10 +320,10 @@ const HeroSection = () => {
                     <div className="mt-3 rounded border border-accent-violet/30 bg-accent-violet/10 p-2.5">
                       <div className="flex items-center gap-2 text-accent-violetLight font-medium">
                         <FiCpu className="h-3.5 w-3.5" />
-                        <span>Symptom Triage & Summarizer</span>
+                        <span>Hirvanta AI · TRINEX · MediCore AI</span>
                       </div>
                       <p className="mt-1 text-[10px] text-editorial-muted">
-                        Streaming clinical insights, medical report summaries, and dynamic question trees.
+                        Autonomous job matching, voice-first coding agent, and clinical symptom triage.
                       </p>
                     </div>
                   </div>
@@ -355,8 +365,8 @@ const HeroSection = () => {
 
               {/* Bottom Quick Specs Footer */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-1 pt-2 text-[10px] sm:text-[11px] font-mono text-editorial-subtle">
-                <span>Frontend: React 19 + Tailwind</span>
-                <span>Backend: Node + Express + Mongo</span>
+                <span>Frontend: React 19 + TypeScript + Next.js</span>
+                <span>Backend: Node + Express + Mongo + Redis</span>
               </div>
             </Motion.div>
           </div>

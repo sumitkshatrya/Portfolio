@@ -1,7 +1,8 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import AIAssistantButton from "./AIAssistantButton";
-import AIAssistantPanel from "./AIAssistantPanel";
 import { useAIAssistant } from "./useAIAssistant";
+
+const AIAssistantPanel = lazy(() => import("./AIAssistantPanel"));
 
 export default function AIAssistant() {
   const {
@@ -30,17 +31,21 @@ export default function AIAssistant() {
         }}
       />
 
-      <AIAssistantPanel
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        isMinimized={isMinimized}
-        onToggleMinimize={() => setIsMinimized((prev) => !prev)}
-        messages={messages}
-        sendMessage={sendMessage}
-        retryLastMessage={retryLastMessage}
-        clearConversation={clearConversation}
-        isLoading={isLoading}
-      />
+      {isOpen && (
+        <Suspense fallback={null}>
+          <AIAssistantPanel
+            isOpen={isOpen}
+            onClose={() => setIsOpen(false)}
+            isMinimized={isMinimized}
+            onToggleMinimize={() => setIsMinimized((prev) => !prev)}
+            messages={messages}
+            sendMessage={sendMessage}
+            retryLastMessage={retryLastMessage}
+            clearConversation={clearConversation}
+            isLoading={isLoading}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

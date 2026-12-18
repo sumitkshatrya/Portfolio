@@ -1,6 +1,6 @@
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { FiDownload, FiGithub, FiInstagram, FiLinkedin, FiMenu, FiX } from "react-icons/fi";
+import { FiFileText, FiGithub, FiInstagram, FiLinkedin, FiMenu, FiX } from "react-icons/fi";
 import { profileData } from "../data/profileData";
 
 const navItems = [
@@ -12,26 +12,16 @@ const navItems = [
   { name: "Contact", href: "#contact" },
 ];
 
-const Header = () => {
+const Header = ({ onOpenResume }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Track active section and scroll offset
+  // Lightweight scroll check + IntersectionObserver for active section
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-
-      const sectionIds = ["about", "projects", "skills", "experience", "approach", "contact"];
-      const scrollPosition = window.scrollY + 180;
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sectionIds[i]);
-          return;
-        }
-      }
+      const scrolled = window.scrollY > 30;
+      setIsScrolled(scrolled);
       if (window.scrollY < 200) {
         setActiveSection("");
       }
@@ -39,7 +29,29 @@ const Header = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const sectionIds = ["about", "projects", "skills", "experience", "approach", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   // Prevent background scrolling when mobile menu is open
@@ -142,14 +154,14 @@ const Header = () => {
           >
             <FiInstagram className="h-4 w-4" />
           </a>
-          <a
-            href={profileData.socials.resume}
-            download
+          <button
+            type="button"
+            onClick={onOpenResume}
             className="btn-secondary !min-h-10 !px-4 !py-2 !text-xs font-mono"
           >
-            <FiDownload className="h-3.5 w-3.5 text-accent-violetLight" />
+            <FiFileText className="h-3.5 w-3.5 text-accent-violetLight" />
             Resume
-          </a>
+          </button>
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -197,15 +209,17 @@ const Header = () => {
               })}
 
               <div className="mt-4 flex flex-col gap-3 border-t border-dark-border pt-4">
-                <a
-                  href={profileData.socials.resume}
-                  download
-                  onClick={() => setIsOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    onOpenResume?.();
+                  }}
                   className="btn-primary w-full justify-center !min-h-11 font-mono text-xs"
                 >
-                  <FiDownload className="h-4 w-4" />
-                  Download Resume
-                </a>
+                  <FiFileText className="h-4 w-4" />
+                  View / Download Resume
+                </button>
                 <div className="flex justify-center gap-3 pt-2">
                   <a
                     href={profileData.socials.github}

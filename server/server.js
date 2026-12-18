@@ -11,20 +11,31 @@ const PORT = process.env.PORT || 5000;
 app.set("trust proxy", 1);
 
 // Security and CORS configuration
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:3000",
-  "https://sumit-aiportfolio.vercel.app",
-  "https://sumit-portfolio-server.vercel.app",
-  "https://portfolio-chi-woad-64.vercel.app",
-];
+const envOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    "http://localhost:5173",
+    "http://localhost:4173",
+    "http://localhost:3000",
+    "https://sumit-aiportfolio.vercel.app",
+    "https://sumit-portfolio-server.vercel.app",
+    "https://portfolio-chi-woad-64.vercel.app",
+    ...envOrigins,
+  ])
+);
 
 const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+    if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(null, true); // Permissive in dev/staging
+    const corsError = new Error("Origin not allowed by CORS policy.");
+    corsError.statusCode = 403;
+    return callback(corsError);
   },
   methods: ["GET", "POST", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
@@ -56,6 +67,12 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Ensure MongoDB connection on serverless cold starts before API handlers
+app.use("/api", async (_req, _res, next) => {
+  await connectDB();
+  next();
+});
+
 // Chat API Route
 app.use("/api", chatRouter);
 
@@ -66,11 +83,16 @@ app.use((req, res) => {
 
 // Safe Global Error Handler
 app.use((err, req, res, _next) => {
-  console.error("[Server Error]", err.message);
-  res.status(500).json({ error: "Internal server error occurred." });
+  const statusCode = err.statusCode || 500;
+  if (statusCode >= 500) {
+    console.error("[Server Error]", err.message);
+  }
+  res.status(statusCode).json({
+    error: statusCode === 403 ? err.message : "Internal server error occurred.",
+  });
 });
 
-// Initialize database and start server (if run directly)
+// Initialize database and start server (when run outside test/serverless)
 async function startServer() {
   await connectDB();
   app.listen(PORT, () => {
@@ -79,8 +101,7 @@ async function startServer() {
   });
 }
 
-// In local environment or traditional hosts, start listening
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   startServer();
 }
 
